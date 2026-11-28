@@ -181,7 +181,7 @@ near ones can be read as you pass: Cerebro-Hacking. Functional
 Telepathy. Assemblies. Intended Words. Porn. The lit doors are the
 ones already cracked open in laboratories, with dates. Further down,
 the plates take more squinting: The Filter. The Siren. Brain
-Influencers. Thoughtcaster. Inhabiting Alternates. One, in the dim stretch, reads Hypnos.
+Influencers. Thoughtcaster. Inhabiting Alternates. The Dolittle Effect. Summoning. One, in the dim stretch, reads Hypnos.
 Past that the titles continue into darkness, uncounted, and I will not
 sign for a number.
 
@@ -221,15 +221,23 @@ once.
 filter passes because the receiver wants it. The will is outbid, not
 overridden.
 
-**Inhabiting Alternates.** The interface that imagines hands can
-imagine tentacles: alternate physiologies, worn in alternate
-environments. The body becomes a choice of equipment.
-
 **Brain Influencers.** Fame remeasured in links: not followers who can
 look away, but minds yours is present inside.
 
 **Thoughtcaster.** The professional form: a performer of inner life,
 thought at by an audience that invited him in.
+
+**Inhabiting Alternates.** The interface that imagines hands can
+imagine tentacles: alternate physiologies, worn in alternate
+environments. The body becomes a choice of equipment.
+
+**The Dolittle Effect.** The link crosses the species line: your
+dog's smell-led present tense, a parrot flock's noisy assembly. Other
+minds, met from inside.
+
+**Summoning.** You think a function; the model interviews you to
+flesh out the spec, and returns it to your mind's eye. Software,
+called up.
 
 And in the dim stretch, one plate I can read and will not open:
 
