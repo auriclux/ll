@@ -62,5 +62,3 @@ That is not the end of the story. It is the beginning of the period, and the per
 
 [^mathchart]: "Open Problems in Math Solved Since 1880," animated chart by atareh, November 2026. The series counts named open problems marked solved on Wikipedia's lists or in prize-cited work, plus Erdős problems marked solved on erdosproblems.com since September 2025; most 2026 results are AI-assisted. See James Fahey, ["Elon Musk's Yes, and What the Viral Math Chart Actually Shows"](https://medium.com/@fahey_james/elon-musks-yes-and-what-the-viral-math-chart-actually-shows-665445fac8e4), *Medium*, November 2026, for a reading of the chart with its asterisk. Static reconstruction and methodology note kept at references/math-singularity-chart/.
 
-
-![Open problems in math solved since 1880: nearly flat for a century, vertical in the mid-2020s.](genesis-math-curve.png)
