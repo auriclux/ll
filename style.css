@@ -28,3 +28,7 @@ h2{font-size:1.35rem;margin:1.6em 0 .4em}
 a{color:var(--accent)}
 .back{display:inline-block;margin-bottom:1em;font-size:.9rem}
 footer{margin-top:3em;text-align:center;color:var(--soft);font-size:.85rem}
+
+.map-card{padding:18px}
+.map-scroll{overflow-x:auto}
+.map-scroll svg{min-width:660px;width:100%;height:auto;display:block}
