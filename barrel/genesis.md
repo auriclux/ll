@@ -50,7 +50,7 @@ Every census of the linked world will miss them, because the census is taken ins
 
 So I keep my imagined place at the side of the imagined clinic, for now, and I do not mistake my caution for fear. It is a position, and positions can be revised by evidence, and the evidence is compounding. Genesis will not end with an announcement either. It ends the way the smartphone era began, unmarked, on the day the technology no longer needs anyone's enthusiasm to survive, when it is simply part of what a person is issued by being alive. We are nowhere near that day.
 
-In the picture in my head, the kid ahead of me has reached the chairs. He is laughing at something the nurse said, holding his numbered ticket like a raffle stub, as if the future were a prize he has already won and is only waiting to collect. Maybe it is. The future is already here; it is just not evenly distributed, and some of us are standing in the part of the room it has not reached yet, watching, hands in pockets, doing the arithmetic.
+In the picture in my head, the kid ahead of me has reached the chairs. He is laughing at something the nurse said, holding his numbered ticket like a raffle stub, as if the future were a prize he has already won and is only waiting to collect. Maybe it is. The future is already here; it is just not evenly distributed,[^gibson] and some of us are standing in the part of the room it has not reached yet, watching, hands in pockets, doing the arithmetic.
 
 That is not the end of the story. It is the beginning of the period, and the period is Genesis, and we are in it.
 
@@ -62,3 +62,4 @@ That is not the end of the story. It is the beginning of the period, and the per
 
 [^mathchart]: "Open Problems in Math Solved Since 1880," animated chart by atareh, November 2026. The series counts named open problems marked solved on Wikipedia's lists or in prize-cited work, plus Erdős problems marked solved on erdosproblems.com since September 2025; most 2026 results are AI-assisted. See James Fahey, ["Elon Musk's Yes, and What the Viral Math Chart Actually Shows"](https://medium.com/@fahey_james/elon-musks-yes-and-what-the-viral-math-chart-actually-shows-665445fac8e4), *Medium*, November 2026, for a reading of the chart with its asterisk. Static reconstruction and methodology note kept at references/math-singularity-chart/.
 
+[^gibson]: After William Gibson: "The future is already here — it's just not very evenly distributed." Gibson has said it in interviews in slightly varying forms; he repeated it, prefaced "As I've said many times…", on NPR's Talk of the Nation, "The Science in Science Fiction," November 30, 1999.
