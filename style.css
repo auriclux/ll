@@ -20,6 +20,7 @@ h2{font-size:1.35rem;margin:1.6em 0 .4em}
 .header-img{width:100%;border-radius:10px;margin:0 0 1.2em;display:block}
 .float-right{float:right;width:240px;max-width:45%;border-radius:10px;margin:.3em 0 1em 1.2em}
 .float-wide{float:right;width:66%;max-width:66%;border-radius:10px;margin:.3em 0 1em 1.2em}
+.float-half{float:right;width:50%;max-width:50%;border-radius:10px;margin:.3em 0 1em 1.2em}
 .footer-img{width:100%;display:block;border-radius:10px;margin:1.5em 0 0}
 .colophon{clear:both}
 .colophon{border-top:1px solid #d8d0c2;margin-top:3em;padding-top:1em;font-size:.9rem;color:var(--soft)}
@@ -27,8 +28,7 @@ h2{font-size:1.35rem;margin:1.6em 0 .4em}
 .colophon dd{margin:0 0 .6em}
 a{color:var(--accent)}
 .back{display:inline-block;margin-bottom:1em;font-size:.9rem}
-footer{margin-top:3em;text-align:center;color:var(--soft);font-size:.85rem}
-
 .map-card{padding:18px}
 .map-scroll{overflow-x:auto}
 .map-scroll svg{min-width:600px;width:100%;height:auto;display:block}
+footer{margin-top:3em;text-align:center;color:var(--soft);font-size:.85rem}
