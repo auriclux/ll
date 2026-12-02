@@ -180,7 +180,7 @@ The doors carry signs. Brass plates, titles cut into them, and the
 near ones can be read as you pass: Cerebro-Hacking. Functional
 Telepathy. Assemblies. Intended Words. Porn. The lit doors are the
 ones already cracked open in laboratories, with dates. Further down,
-the plates take more squinting: Genesis. Merciless Remembrance. The Filter. The Siren. Brain
+the plates take more squinting: Genesis. Merciless Remembrance. Total Recall. The Filter. The Siren. Brain
 Influencers. Thoughtcaster. Inhabiting Alternates. The Dolittle Effect. Summoning. One, in the dim stretch, reads Hypnos.
 Past that the titles continue into darkness, uncounted, and I will not
 sign for a number.
@@ -220,6 +220,9 @@ opening, scheduled by this one.
 **Merciless Remembrance.** Every conversation kept, both sides,
 replayable: proof replaces forgetting, and mercy becomes a decision
 the record-holder has to make.
+
+**Total Recall.** Everything you ever knew, at zero retrieval time:
+your own world in sharp focus, precision guaranteed, accuracy not.
 
 **The Filter.** The membrane deciding what enters a mind and what
 leaves it. Its failure sounds like cacophony: every linked mind, at
