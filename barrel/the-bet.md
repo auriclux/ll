@@ -82,6 +82,12 @@ On the morning of November 8, 2026, I sent John a link to a website I had just b
 
 It stays open until New Year's Eve 2030. Then it gets its second half, written by events: either a short entry about a beer that cost nothing, in a room I cannot yet name, or a short entry about a beer I bought, with money, in a world that had not finished changing. Either way, John will be sitting next to me when it is written. That part was never in doubt. It was the assumption underneath everything else.
 
+## Addendum: the funny pages
+
+December 4, 2026. The premise has reached the funny pages. In today's *Pearls Before Swine*, Goat explains over the wall that drones are the future of war: cheap, armed, a way to exert your will in faraway places. Mouse wonders where it will all lead. One silent panel later, Pig sits alone at home and orders the armed drone hovering in his living room to bring him a beer now. The strip runs below.
+
+The culture has arrived at the robot. It has not arrived at free. Pig presumably pays; he is alone, not sitting with a friend; and the delivery vehicle still has its missile attached. The bet John and I made is about the part the strip does not know is missing.
+
 ## Colophon
 
 Origin: the Autonimity discussions with John Louie, from July 2026; the bet reconstructed by text on 2026-11-08 and settled in interview on 2026-11-19. Translator: Nova. Standing note: at this point, the start, this is a vanity project, and each piece so far uses AI as the translator from my internal mental mesh to content. I am reconstructing, not remembering; where the record is thin, this page says so.
