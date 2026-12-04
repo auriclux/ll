@@ -54,6 +54,8 @@ In the picture in my head, the kid ahead of me has reached the chairs. He is lau
 
 That is not the end of the story. It is the beginning of the period, and the period is Genesis, and we are in it.
 
+Addendum, December 4, 2026. The period keeps filing its evidence: a startup called Sabi now demonstrates BrainLLM, which reads a person's EEG and returns not words but a structured outline of concepts, what they were thinking, in a form a language model can use directly, because prompting, its maker says, is lossy and slow.[^brainllm]
+
 [^speech]: Sean L. Metzger et al., ["A high-performance neuroprosthesis for speech decoding and avatar control,"](https://doi.org/10.1038/s41586-023-06443-4) *Nature*, August 2023. Attempted speech decoded from cortical activity at a median rate of 78 words per minute.
 
 [^gta]: Neuralink demonstration posted to X, November 20, 2026: a trial participant plays Grand Theft Auto VI by imagined movement alone, imagining a finger tap to punch and sliding an imagined hand forward to raise an aircraft's nose.
@@ -63,3 +65,5 @@ That is not the end of the story. It is the beginning of the period, and the per
 [^mathchart]: "Open Problems in Math Solved Since 1880," animated chart by atareh, November 2026. The series counts named open problems marked solved on Wikipedia's lists or in prize-cited work, plus Erdős problems marked solved on erdosproblems.com since September 2025; most 2026 results are AI-assisted. See James Fahey, ["Elon Musk's Yes, and What the Viral Math Chart Actually Shows"](https://medium.com/@fahey_james/elon-musks-yes-and-what-the-viral-math-chart-actually-shows-665445fac8e4), *Medium*, November 2026, for a reading of the chart with its asterisk. Static reconstruction and methodology note kept at references/math-singularity-chart/.
 
 [^gibson]: After William Gibson: "The future is already here — it's just not very evenly distributed." Gibson has said it in interviews in slightly varying forms; he repeated it, prefaced "As I've said many times…", on NPR's Talk of the Nation, "The Science in Science Fiction," November 30, 1999.
+
+[^brainllm]: Rahul Chhabra, Sabi, announcing BrainLLM, posted to X, December 3, 2026, via the Superhuman archive (https://archive.superhuman.ai/2128574039757365249). The demonstration used EEG from six people; the system infers a JSON of concepts and attributes rather than decoding word by word. A live demo is offered at mind.sabi.com. Company claims, as announced.
