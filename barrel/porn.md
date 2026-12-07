@@ -116,7 +116,6 @@ contents were thought before they were anything else.
 
 Someone draws the line, and the line has more authors than the
 statute book suggests.
-
 Legislatures draw it in the open, and courts refine it. In the
 United States the refining produced a doctrine that admits its
 own authorship: under *Miller v. California*, material is obscene
