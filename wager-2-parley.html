@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Parley: Terms (Wager 2)</title>
+<style>
+/* The Parley: house styling, as prototyped and liked 2026-12-11.
+   The one text-messaging element kept is left vs right registration
+   of each writer's block. No phone blue or grey. */
+body{font-family:Georgia,serif;background:#f4efe4;color:#26221a;margin:0;padding:24px}
+main{max-width:760px;margin:auto}
+h1{font-size:28px;margin-bottom:4px}
+.sub{color:#665f4d;margin-top:0}
+.note{background:#fff8df;border:1px solid #d8c98a;padding:12px 16px;border-radius:10px}
+.thread{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.bubble{max-width:78%;padding:12px 16px;border-radius:18px;line-height:1.45;white-space:pre-wrap}
+.bubble.left{align-self:flex-start;background:#fff;border:1px solid #ddd2b8;border-bottom-left-radius:4px}
+.bubble.right{align-self:flex-end;background:#dcead8;border:1px solid #b9cdb2;border-bottom-right-radius:4px}
+.who{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:5px}
+.bubble img{max-width:100%;border-radius:8px;display:block;margin-top:8px}
+.entrybox{border:2px dashed #a99f83;border-radius:14px;padding:16px;background:#fbf8ef}
+label{display:block;font:700 13px system-ui;margin:16px 0 6px}
+textarea,input[type=date]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bdb096;border-radius:9px;font:15px Georgia,serif;background:white}
+button{margin-top:16px;padding:11px 18px;border:0;border-radius:999px;background:#315c3a;color:white;font:700 15px system-ui;cursor:pointer}
+button.secondary{background:none;color:#665f4d;border:1px solid #bdb096;font-size:13px;padding:8px 14px}
+.warn{background:#fdf0ec;border:1px solid #d8a08a;padding:12px 16px;border-radius:10px;margin-top:12px}
+small{color:#665f4d}
+.backlink{font:700 14px system-ui}
+</style>
+</head><body><main>
+<!-- The Parley: a separate conversation page beside a leaf.
+     Instance config lives in the script tag at the foot of this page.
+     To add an instance to another leaf, copy this page, change the
+     config, and link leaf and Parley to each other both ways. -->
+<p class="backlink"><a href="wager-2.html" id="leafLink">Back to the leaf: Wager 2</a></p>
+<h1>The Parley: Terms</h1>
+<p class="sub">The exchange beside Wager 2. Scot writes from the left, John from the right. Nothing here is a term until both men say it is.</p>
+
+<section class="thread" id="thread" aria-label="The exchange"></section>
+
+<section class="entrybox" id="entryBox" hidden>
+<h2>Your move</h2>
+<p>Write your entry in your own words. Then say how you want it presented: a heading, a table, your numbers big, a footnote, whatever serves the point. Scot approves before it joins the exchange; his site, his gate.</p>
+<label for="entry">Your entry</label>
+<textarea id="entry" rows="7" placeholder="Your position, in your words"></textarea>
+<label for="prompt">How should this be formatted?</label>
+<textarea id="prompt" rows="3" placeholder="For example: Lead with my number. Put the three conditions in a table. Keep my wording exact."></textarea>
+<label for="date">Date of entry</label>
+<input id="date" type="date">
+<div>
+  <button class="secondary" id="attachBtn" type="button">Attach a file instead of, or as well as, text</button>
+</div>
+<div class="warn" id="attachWarn" hidden>
+  <p><strong>Before you attach:</strong> files are kept permanently in the site's history. Limit 10 MB per file. Video is not accepted. Attach only what the entry truly needs; text is preferred.</p>
+  <button class="secondary" id="attachConfirm" type="button">I understand, choose a file</button>
+  <input type="file" id="file" hidden>
+  <p><small id="fileName"></small></p>
+</div>
+<button id="previewBtn" type="button">Preview my entry</button>
+<div id="preview" hidden>
+  <h3>Preview, as it would sit in the exchange</h3>
+  <div class="thread"><div class="bubble right" id="previewBubble"><div class="who" id="previewWho"></div><span id="previewText"></span></div></div>
+  <button id="submitBtn" type="button">Submit for Scot's approval</button>
+  <p><small id="submitNote"></small></p>
+</div>
+</section>
+<p id="invitationNote"><small>Entries here are by invitation. The exchange above is the public record.</small></p>
+
+<script>
+/* Instance config. One block per leaf. The endpoint is the
+   Cloudflare Worker doorman; submissions post to it and wait
+   for Scot's approval in the private pending repository. */
+window.PARLEY = {
+  instance: "wager-2",
+  title: "Terms",
+  leafUrl: "wager-2.html",
+  endpoint: "https://parley-doorman.auriclux.workers.dev",
+  writers: { left: "Scot", right: "John" },
+  maxFileBytes: 10 * 1024 * 1024
+};
+/* Sample thread for the local demo. Words are taken only from the
+   existing Wager 2 leaf. In production this array is replaced at
+   build time by approved entries from thread-data.json. */
+window.PARLEY_THREAD = [
+  { author: "Scot", side: "left", date: "2026-12-07",
+    text: "We think that in just a few months, as models get better, the internet will be flooded with autonomous businesses." },
+  { author: "John", side: "right", date: "2026-12-07",
+    text: "lol I'd take that bet lol what's our metric of win/lose." },
+  { author: "John", side: "right", date: "2026-12-08",
+    text: "We could redefine to make the bet more interesting lol." }
+];
+</script>
+<script>
+/* The Parley, page logic.
+   - Thread renders approved entries, left vs right per writer.
+   - Entry box stays hidden unless the visit carries ?t=TOKEN.
+     The token is never trusted here; the Worker doorman checks
+     it against its hash on submit. Hiding is courtesy, the
+     Worker is the gate.
+   - Media is friction by design: secondary control, explicit
+     permanence warning, 10 MB hard cap, video refused. */
+(function () {
+  var cfg = window.PARLEY;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Render the thread. Entry text is inserted as text, never
+     markup, so a writer's words stand exact. Approved entries
+     may carry renderedHtml from the approval step instead. */
+  var thread = $("thread");
+  (window.PARLEY_THREAD || []).forEach(function (e) {
+    var b = document.createElement("div");
+    b.className = "bubble " + (e.side === "left" ? "left" : "right");
+    var who = document.createElement("div");
+    who.className = "who";
+    who.textContent = e.author + " · " + e.date;
+    b.appendChild(who);
+    if (e.renderedHtml) {
+      var body = document.createElement("div");
+      body.innerHTML = e.renderedHtml; /* Scot-approved rendering only */
+      b.appendChild(body);
+    } else {
+      b.appendChild(document.createTextNode(e.text));
+    }
+    thread.appendChild(b);
+  });
+
+  /* Reveal the entry box only for a token visit. */
+  var token = new URLSearchParams(location.search).get("t");
+  if (!token) return;
+  $("entryBox").hidden = false;
+  $("invitationNote").hidden = true;
+  $("date").value = new Date().toISOString().slice(0, 10);
+
+  var chosenFile = null;
+  $("attachBtn").onclick = function () { $("attachWarn").hidden = false; };
+  $("attachConfirm").onclick = function () { $("file").click(); };
+  $("file").onchange = function () {
+    var f = $("file").files[0];
+    if (!f) return;
+    if (f.type.indexOf("video/") === 0) {
+      $("fileName").textContent = "Video is not accepted here. Text, images, documents, or short audio only.";
+      $("file").value = ""; chosenFile = null; return;
+    }
+    if (f.size > cfg.maxFileBytes) {
+      $("fileName").textContent = "That file is over the 10 MB limit and cannot be attached.";
+      $("file").value = ""; chosenFile = null; return;
+    }
+    chosenFile = f;
+    $("fileName").textContent = "Attached: " + f.name + " (" + Math.round(f.size / 1024) + " KB). It will be kept permanently if approved.";
+  };
+
+  $("previewBtn").onclick = function () {
+    var entry = $("entry").value;
+    if (!entry.trim() && !chosenFile) { alert("Write the entry first."); return; }
+    $("previewWho").textContent = cfg.writers.right + " · " + $("date").value;
+    $("previewText").textContent = entry;
+    $("preview").hidden = false;
+  };
+
+  $("submitBtn").onclick = function () {
+    var payload = {
+      instance: cfg.instance,
+      token: token,
+      entry: $("entry").value,          /* exact, unedited */
+      prompt: $("prompt").value,        /* exact, unedited */
+      date: $("date").value
+    };
+    var form = new FormData();
+    form.append("payload", JSON.stringify(payload));
+    if (chosenFile) form.append("file", chosenFile);
+    fetch(cfg.endpoint + "/submit", { method: "POST", body: form })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        $("submitNote").textContent = res.ok
+          ? "Received. It waits for Scot's approval and is not public yet."
+          : "Not received: " + (res.error || "unknown error") + ". Your words are still in the box above.";
+      })
+      .catch(function () {
+        $("submitNote").textContent = "Not received: the doorman did not answer. Your words are still in the box above.";
+      });
+  };
+})();
+</script>
+</body></html>
