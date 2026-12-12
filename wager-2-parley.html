@@ -98,16 +98,38 @@ window.PARLEY = {
   writers: { left: "Scot", right: "John" },
   maxFileBytes: 10 * 1024 * 1024
 };
-/* Sample thread for the local demo. Words are taken only from the
-   existing Wager 2 leaf. In production this array is replaced at
-   build time by approved entries from thread-data.json. */
+/* The exchange so far: Scot and John's texting of Dec 7-8, 2026,
+   reproduced exact, typos and all, at Scot's direction. Approved
+   Parley entries append below. */
 window.PARLEY_THREAD = [
-  { author: "Scot", side: "left", date: "2026-12-07",
-    text: "We think that in just a few months, as models get better, the internet will be flooded with autonomous businesses." },
-  { author: "John", side: "right", date: "2026-12-07",
-    text: "lol I'd take that bet lol what's our metric of win/lose." },
-  { author: "John", side: "right", date: "2026-12-08",
-    text: "We could redefine to make the bet more interesting lol." }
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "renderedHtml": "\"We think that in just a few months, as models get better, the internet will be flooded with autonomous businesses.\" <a href=\"https://andonlabs.com/evals/mmm-bench/\">https://andonlabs.com/evals/mmm-bench/</a>"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "lol I'd take that bet lol what's our metric of win/lose"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "How are you framing that as a bet?"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "The we think the internet will be flooded with autonomous businesses in a few months. I'd make the bet that we wouldn't lol but I'd like to define metrics of win/lose"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "Defining terms: Few technically means 3, but I think it was being used colloquially to mean \"Faster than you'd think\" boosted by 'If I can get you worried you'll buy my product.' So outlier to what was said would be 12 months? Now, what does flooded mean? If I claim my living room was flooded after a heavy rain, I could mean less than an inch of water in a room 10' tall, or less than 1%. How do we know and 1% of what? Instantaneous business count? Cumulative business count? Revenues? How do we discover an of that? Your turn."},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "I could meet you in the middle... let's say 7.5 months (let's say 235 days to remove ambiguity. EOD 11:59 PT)."},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "Why revenue as a metric?(question out of curiosity, not a challenge to validity). I like the challenge to flooded... how would you use flooded for non water situations?"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "Or non liquid"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "We can quibble on a date later. m just thowing"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "... throwing out metrics. Some way to measure percentage."},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "'Flooded' in the sense I took it in the article, was whatever brings the response of, 'OMG, they're a LOT of agents, now.' A really imprecise measure."},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "*there're"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "How do you feel about an attempt to assess how many autonomous business exists now, and deciding on a growth metric upon the end time window? We'll also need to align on the level of autonomy for the business"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "I say that's all a job for AI. Set it a task of discovery to run periodically. Can you do it on your laptop?"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "My local AI is not permitted on the internet, yet lol"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "With that being said, I could ask Muse to do it lol"},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "You're de facto choosing the 'Instantaneous' count of agentic businesses. As opposed to cumulative, or other measures."},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "Another measure might be 'surviving' businesses."},
+  {"author": "Scot", "side": "left", "date": "2026-12-07", "text": "BBS"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "I think it's the easier of the metric, no? It will avoid double counting"},
+  {"author": "John", "side": "right", "date": "2026-12-07", "text": "and in fairness, I am doing the delta, regardless of if the business still exists when we check again"},
+  {"author": "Scot", "side": "left", "date": "2026-12-08", "text": "I want to get back to that bet sometime - though when we hash it out, I'm not sure I want to be on the other side of it from you."},
+  {"author": "John", "side": "right", "date": "2026-12-08", "text": "How do you mean lol"},
+  {"author": "Scot", "side": "left", "date": "2026-12-08", "text": "On the bet? You've taken the skeptical stance against the quote I shared. I think the quote is likely but borderline. Once we hash out terms it may define conditions that I would not bet against."},
+  {"author": "Scot", "side": "left", "date": "2026-12-08", "text": "Maybe 'redefine terms' is a better statement."},
+  {"author": "Scot", "side": "left", "date": "2026-12-08", "text": "But it's all looking like another essay for my site, so I want to get to the end of it."},
+  {"author": "John", "side": "right", "date": "2026-12-08", "text": "lol ah I see. We could redefine to make the bet more interesting lol"},
+  {"author": "Scot", "side": "left", "date": "2026-12-08", "renderedHtml": "<a href=\"https://auriclux.github.io/ll/#ante-up-frontispiece\">https://auriclux.github.io/ll/#ante-up-frontispiece</a>"}
 ];
 </script>
 <script>
