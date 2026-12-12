@@ -12,7 +12,7 @@ origin: The Ante Up! branch of Loose Leaves; Scot and John Louie texting toward 
 translator: Nova (per the standing note: AI as translator from Scot's internal mental mesh to content)
 ---
 
-**The exchange:** [The Parley: Terms](wager-2-parley.html), beside this leaf, where John and I state positions in our own words. Read it there; come back here for the outline.
+[Click to visit attached Parley.](wager-2-parley.html)
 
 **Under construction.** What follows is a vague outline, reconstructed from the texting while the wager is still being hashed. Nothing here is a term until both men say it is.
 
@@ -38,14 +38,14 @@ John has taken the skeptical side: the flood will not happen, not on that clock.
 
 **The measuring.** Scot's proposal: it is a job for AI, a task of discovery set to run periodically. John's local AI is not permitted on the internet yet; he could ask his Muse to do it.
 
+## The measuring, answered
+
+Scot set the task in the texting: discovery, run periodically. Nova can do it, and the shape is plain. A baseline sweep now, counting businesses that run themselves: agents that take in money, spend it, and keep operating with no human doing the work day to day. The same sweep repeated on a schedule, same definition every time, so the count at the end of the window and the count at the start are measured with the same ruler. John's delta is then just the difference. What the sweep cannot settle by itself is the definition: how autonomous counts as autonomous, and whether a business that died between sweeps was ever really there. Those are terms for the two men to hash. The counting is a job for AI. The meaning of the count is not.
+
 ## The terms
 
 Reserved. No stake has been named, no date agreed, no metric settled. When the texting lands them, they will stand here, and the grey chip on the felt will take a color and a denomination.
 
 ## John's side
 
-The exchange itself lives beside this leaf, in
-[The Parley: Terms](wager-2-parley.html), where John
-and I state positions in our own words. What stands there is
-approved by me before it appears; nothing there is a term until
-both of us say it is.
+The exchange itself lives beside this leaf, in [The Parley: Terms](wager-2-parley.html), where John and I state positions in our own words. What stands there is approved by me before it appears; nothing there is a term until both of us say it is.
