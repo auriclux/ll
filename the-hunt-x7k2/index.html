@@ -1,1 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hunt: Easter 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body { margin:0; background:#f7f1e3; color:#3b2f23; font-family:Georgia,'Times New Roman',serif; }
+  main { max-width:1060px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:1.5rem; font-weight:normal; text-align:center; margin:.2em 0 .1em; }
+  .sub { text-align:center; font-style:italic; color:#7a6a55; margin:0 0 14px; font-size:.95rem; }
+  #stage { position:relative; width:100%; aspect-ratio:3/2; background:#efe6d2;
+           box-shadow:0 4px 24px rgba(80,60,30,.25); border-radius:6px; overflow:hidden; }
+  #scene { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hot { position:absolute; background:transparent; border:0; padding:0; cursor:pointer; }
+  .hot:focus-visible { outline:2px dashed #b06a00; outline-offset:-2px; }
+  body.debug .hot { outline:2px solid rgba(200,30,30,.85); background:rgba(200,30,30,.12); }
+  body.debug .hot::after { content:attr(data-label); position:absolute; left:2px; top:2px;
+    font:11px/1.2 monospace; color:#fff; background:rgba(160,20,20,.85); padding:1px 4px; }
+  #badge { position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px; pointer-events:none;
+           display:none; transition:transform .55s ease; z-index:3; }
+  #badge svg { width:100%; height:100%; filter:drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+  #caption { min-height:3.2em; text-align:center; font-size:1.12rem; line-height:1.45;
+             padding:14px 8px 4px; max-width:760px; margin:0 auto; }
+  #caption .small { display:block; font-size:.92rem; color:#7a6a55; font-style:italic; margin-top:.35em; }
+  #bar { text-align:center; font-size:.9rem; color:#7a6a55; margin-top:8px; }
+  #bar button { font:inherit; background:none; border:0; color:#8a5a12; cursor:pointer;
+                text-decoration:underline; padding:2px 6px; }
+  #congrats { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+              background:rgba(247,241,227,.82); text-align:center; padding:20px; z-index:4; }
+  #congrats .card { max-width:560px; font-size:1.3rem; line-height:1.5; }
+  #congrats button { font:inherit; font-size:1.05rem; margin-top:1em; padding:.45em 1.2em;
+                     background:#b06a00; color:#fff8ec; border:0; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Hunt: Easter 2027</h1>
+  <p class="sub" id="above"></p>
+  <div id="stage">
+    <img id="scene" alt="">
+    <div id="hotspots"></div>
+    <div id="badge" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><g fill="none" stroke="#5a4632" stroke-width="7">
+        <circle cx="50" cy="50" r="38" fill="rgba(247,241,227,.55)"/>
+        <path d="M50 12 V88 M12 50 H88 M23 23 L77 77 M77 23 L23 77"/>
+        <circle cx="50" cy="50" r="9" fill="#5a4632"/></g></svg>
+    </div>
+    <div id="congrats"><div class="card">
+      <p id="congrats-text"></p>
+      <button id="replay" type="button">Play again</button>
+    </div></div>
+  </div>
+  <p id="caption"></p>
+  <div id="bar">
+    <button id="restart" type="button">start over</button> &middot;
+    <button id="debugbtn" type="button">show hotspots (h)</button>
+  </div>
+</main>
+<script>
+"use strict";
+/* The Hunt + Burrows assembly prototype.
+   Hotspot rectangles are percent [x,y,w,h]; mirror of hotspots.json. */
+const A = "assets/";
+const FADE_MS = 5250; /* container-verified fade duration */
 
+const HUNT_EGGS = {
+  p1:[62,70,15,20], p3:[55,69,11,15], p4:[75,45,14,16], p5:[48,76,14,17],
+  p6:[68,19,11,15], p7:[32,72,13,16], p8:[52,60,11,15], p9:[55,66,16,16]
+};
+const ROOMS = {
+  b1:{name:"the Guest Room", warren:1, exits:[
+    {box:[56,31,18,38], to:"b3", label:"door across"},
+    {box:[79,47,13,32], to:"b4", label:"closet clockwise"},
+    {box:[45,28,14,24], to:"b2", label:"tapestry counterclockwise"}]},
+  b2:{name:"Huggy and Honey's room", warren:1, exits:[
+    {box:[59,30,16,36], to:"b4", label:"door across"},
+    {box:[83,37,12,42], to:"b1", label:"closet clockwise"},
+    {box:[3,32,14,38],  to:"b3", label:"curtain counterclockwise"}]},
+  b3:{name:"the Girls' Room", warren:1, exits:[
+    {box:[77,35,17,40], to:"b1", label:"door across"},
+    {box:[58,21,15,42], to:"b2", label:"closet clockwise"},
+    {box:[6,38,16,46],  to:"b4", label:"curtain counterclockwise"}]},
+  b4:{name:"the Boys' Room", warren:1, gate:"key", exits:[
+    {box:[59,14,16,34], to:"b2", label:"door across, up the stairs"},
+    {box:[10,30,14,26], to:"b3", label:"closet clockwise"},
+    {box:[78,37,15,42], to:"b1", label:"curtain counterclockwise"}]},
+  b5:{name:"the Parlor", warren:2, egg:[31,44,10,12], exits:[
+    {box:[55,26,19,43], to:"b7", label:"door across"},
+    {box:[4,28,20,54],  to:"b8", label:"wardrobe clockwise"},
+    {box:[73,21,21,54], to:"b6", label:"tapestry counterclockwise"}]},
+  b6:{name:"the Kitchen", warren:2, egg:[20,27,10,12], exits:[
+    {box:[40,31,24,26], to:"b8", label:"serving hatch across"},
+    {box:[65,59,32,34], to:"b5", label:"floor hatch down, clockwise"},
+    {box:[71,24,18,52], to:"b7", label:"curtain counterclockwise"}]},
+  b7:{name:"the Dining Room", warren:2, egg:[35,66,12,13], exits:[
+    {box:[22,20,17,33], to:"b5", label:"door across, up the steps"},
+    {box:[5,29,16,37],  to:"b6", label:"pantry clockwise"},
+    {box:[69,22,24,33], to:"b8", label:"tapestry counterclockwise"}]},
+  b8:{name:"the Living Room", warren:2, egg:[41,75,15,15], gate:"crank", exits:[
+    {box:[24,23,25,33], to:"b6", label:"serving hatch across"},
+    {box:[81,23,15,46], to:"b7", label:"closet clockwise"},
+    {box:[5,18,20,42],  to:"b5", label:"tapestry counterclockwise"}]},
+  b9:{name:"the Diggings", warren:3, egg:[43,59,14,14], exits:[
+    {box:[43,30,16,30], to:"b12", label:"plank door across"},
+    {box:[7,31,16,34],  to:"b11", label:"tool cupboard clockwise"},
+    {box:[75,11,18,60], to:"b10", label:"sacking counterclockwise, up the ladder"}]},
+  b10:{name:"the Gnawing Shop", warren:3, egg:[63,67,12,14], exits:[
+    {box:[37,26,20,36], to:"b11", label:"plank door across"},
+    {box:[9,19,16,54],  to:"b9",  label:"tool cupboard clockwise"},
+    {box:[76,23,17,50], to:"b12", label:"sacking counterclockwise"}]},
+  b11:{name:"the Laundry", warren:3, egg:[78,69,12,14], exits:[
+    {box:[53,24,16,32], to:"b10", label:"plank door across, up the steps"},
+    {box:[6,33,19,32],  to:"b12", label:"tool cupboard clockwise"},
+    {box:[77,31,17,42], to:"b9",  label:"sacking counterclockwise"}]},
+  b12:{name:"the Root Cellar", warren:3, egg:[35,73,16,16], gate:"wheel", exits:[
+    {box:[12,22,19,58], to:"b9",  label:"plank door across"},
+    {box:[79,24,17,46], to:"b10", label:"tool cupboard clockwise"},
+    {box:[31,29,18,42], to:"b11", label:"sacking counterclockwise"}]}
+};
+const GATES = {
+  key:  {box:[52,35,16,34], label:"skeleton key in the iron door",
+         next:"passage", after:"b5", badgeAt:[60,52]},
+  crank:{box:[55,36,12,20], label:"crank beside the fireplace",
+         next:"descent", after:"b9", badgeAt:[61,46]},
+  wheel:{box:[49,30,21,34], label:"big wheel on the vault door",
+         next:"ascent", after:"finale", badgeAt:[59.5,47]}
+};
+/* DRAFT copy, flagged for Scot's ruling. Settled strings are marked. */
+const TEXT = {
+  entry: "These Rabbits have hidden eggs in these lands for you to find.",
+  entryCaption: "Front Row, left to right: Huggy &amp; Honey. Back row, left to right: Sunny, Stormy, Snowy, Baby, Funny, Fluffy.",
+  begin: "Click the basket to begin.",
+  wishesAbove: "Happy Easter from all us Bunnies: Huggy, Honey, Funny, Sunny, Snowy, Stormy, Fluffy, and little Baby.",
+  wishes: "Congratulations on finding a dozen eggs!",
+  wishesSly: "Did anyone bring the deviled egg?",
+  drop: "Down you go.",
+  passage: "The passage slopes down toward lamplight.",
+  descent: "Down past the counterweight, into the workrooms.",
+  ascent: "Up the cellar stair, into the daylight.",
+  continueHint: "Click to continue.",
+  gated: "The way will not open. Something in this room wants clicking first.",
+  gateRefuse: "You need to finish your tour.",
+  gateTurn: "It turns. It holds.",
+  dumbwaiter: "You wait. The dumbwaiter does not come. It never does.",
+  bookcaseBack: "The bookcase swings clockwise, and you are back where you started.",
+  congrats: "You outwitted the Burrows and found the thirteenth egg! Congratulations, and Happy Easter."
+};
+
+let S;
+function freshState() {
+  return {
+    scene: "p0",
+    p2DeviledGone: false, p11PlateGone: false,
+    reveal10: false, reveal11: false,
+    p12: "s0",
+    visited: {1:new Set(), 2:new Set(), 3:new Set()},
+    eggGone: {},
+    gateClicks: {key:0, crank:0, wheel:0},
+    busy: false
+  };
+}
+const img = document.getElementById("scene");
+const hotLayer = document.getElementById("hotspots");
+const caption = document.getElementById("caption");
+const badge = document.getElementById("badge");
+
+function setCaption(html) { caption.innerHTML = html; }
+function show(file) { img.src = A + file; }
+function addHot(box, label, fn) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "hot"; b.dataset.label = label;
+  b.setAttribute("aria-label", label);
+  b.style.left = box[0] + "%"; b.style.top = box[1] + "%";
+  b.style.width = box[2] + "%"; b.style.height = box[3] + "%";
+  b.addEventListener("click", function (ev) { ev.stopPropagation(); if (!S.busy) fn(); });
+  hotLayer.appendChild(b);
+  return b;
+}
+function clearHot() { hotLayer.innerHTML = ""; badge.style.display = "none"; document.getElementById("above").textContent = ""; }
+function playFade(file, done) {
+  S.busy = true; clearHot();
+  img.src = A + file + "?t=" + Date.now();
+  setTimeout(function () { S.busy = false; done(); }, FADE_MS);
+}
+function spinBadge(at, fromDeg, toDeg, unwind) {
+  badge.style.display = "block";
+  badge.style.left = at[0] + "%"; badge.style.top = at[1] + "%";
+  badge.style.transition = "none";
+  badge.style.transform = "rotate(" + fromDeg + "deg)";
+  requestAnimationFrame(function () {
+    badge.style.transition = "transform .55s ease";
+    badge.style.transform = "rotate(" + toDeg + "deg)";
+    if (unwind) setTimeout(function () {
+      badge.style.transform = "rotate(" + fromDeg + "deg)";
+    }, 600);
+  });
+}
+
+function huntPanel(n) {
+  S.scene = "p" + n; clearHot();
+  if (n === 0) {
+    show("p0.webp");
+    setCaption(TEXT.entry + '<span class="small">' + TEXT.entryCaption +
+               "<br>" + TEXT.begin + "</span>");
+    addHot([42,63,19,24], "the basket", function () { huntPanel(1); });
+    return;
+  }
+  if (n === 2) {
+    show(S.p2DeviledGone ? "p2-noegg.webp" : "p2.webp");
+    setCaption("");
+    if (!S.p2DeviledGone)
+      addHot([43,65,15,22], "deviled egg", function () {
+        S.p2DeviledGone = true; huntPanel(2);
+      });
+    addHot([24,62,11,17], "painted egg", function () { huntPanel(3); });
+    return;
+  }
+  if (n === 10 || n === 11) { revealPanel(n); return; }
+  if (n === 12) { panel12(); return; }
+  show("p" + n + ".webp"); setCaption("");
+  addHot(HUNT_EGGS["p" + n], "painted egg", function () { huntPanel(n + 1); });
+}
+function revealPanel(n) {
+  const key = "reveal" + n;
+  const near = n === 10 ? [48,42,16,32] : [22,56,20,22];
+  const egg  = n === 10 ? [50,51,11,16] : [26,62,11,12];
+  S.scene = "p" + n; clearHot(); setCaption("");
+  let file = "p" + n + (S[key] ? "-revealed" : "-covered");
+  if (n === 11 && S.p11PlateGone) file += "-noplate";
+  show(file + ".webp");
+  if (n === 11 && !S.p11PlateGone)
+    addHot([81,73,12,12], "plate in the rabbit hole", function () {
+      S.p11PlateGone = true; revealPanel(11);
+    });
+  if (!S[key]) {
+    addHot(near, "something hidden here", function () {
+      playFade("p" + n + "-fade.webp", function () {
+        S[key] = true; revealPanel(n);
+      });
+    });
+  } else {
+    addHot(egg, "painted egg", function () { huntPanel(n + 1); });
+  }
+}
+function panel12() {
+  S.scene = "p12"; clearHot(); setCaption("");
+  show("p12-" + S.p12 + ".webp");
+  if (S.p12 === "s0" || S.p12 === "s2a")
+    addHot([17,36,17,30], "the big hollow", function () {
+      if (S.p12 === "s0")
+        playFade("p12-fade-decoy.webp", function () { S.p12 = "s1"; panel12(); });
+      else { S.p12 = "s2b"; panel12(); }
+    });
+  if (S.p12 === "s0" || S.p12 === "s1")
+    addHot([71,43,15,24], "the small hollow", function () {
+      if (S.p12 === "s0")
+        playFade("p12-fade-real-first.webp", function () { S.p12 = "s2a"; panel12(); });
+      else
+        playFade("p12-fade-real-after.webp", function () { S.p12 = "s2b"; panel12(); });
+    });
+  if (S.p12 === "s2a" || S.p12 === "s2b")
+    addHot([72,45,12,19], "golden egg", function () { wishes(); });
+}
+function wishes() {
+  S.scene = "wishes"; clearHot();
+  show("wishes.webp");
+  document.getElementById("above").textContent = TEXT.wishesAbove;
+  setCaption(TEXT.wishes + '<span class="small">' + TEXT.wishesSly + "</span>");
+  addHot([88,49,12,20], "rabbit hole", function () { transition("drop", "b1"); });
+}
+function transition(name, next) {
+  S.scene = name; clearHot();
+  show(name + ".webp");
+  setCaption(TEXT[name] + '<span class="small">' + TEXT.continueHint + "</span>");
+  addHot([0,0,100,100], "continue", function () {
+    if (next === "finale") finale(); else room(next);
+  });
+}
+
+function room(id) {
+  const r = ROOMS[id];
+  S.scene = id; clearHot();
+  S.visited[r.warren].add(id);
+  const eggHere = r.egg && !S.eggGone[id];
+  show(id + (r.egg && S.eggGone[id] ? "-noegg" : "") + ".webp");
+  setCaption("");
+  const gated = r.warren === 3 && eggHere;
+  r.exits.forEach(function (ex) {
+    addHot(ex.box, ex.label, function () {
+      if (gated) { setCaption(TEXT.gated); return; }
+      room(ex.to);
+    });
+  });
+  if (eggHere)
+    addHot(r.egg, "deviled egg", function () {
+      S.eggGone[id] = true; room(id);
+    });
+  if (r.gate) {
+    const g = GATES[r.gate];
+    addHot(g.box, g.label, function () { operateGate(r.gate, id); });
+  }
+  if (id === "b8") {
+    addHot([45,26,15,36], "revolving bookcase", function () {
+      spinBadge([52.5,44], 0, 360, false);
+      setCaption(TEXT.bookcaseBack);
+      S.busy = true;
+      setTimeout(function () { S.busy = false; room("b5"); }, 750);
+    });
+    addHot([55,10,12,18], "dumbwaiter closet", function () {
+      setCaption(TEXT.dumbwaiter);
+    });
+  }
+}
+function operateGate(kind, roomId) {
+  const r = ROOMS[roomId], g = GATES[kind];
+  if (r.warren === 3 && !S.eggGone[roomId]) { setCaption(TEXT.gated); return; }
+  const visitedCount = S.visited[r.warren].size;
+  const clicks = S.gateClicks[kind];
+  if (clicks >= visitedCount) {
+    spinBadge(g.badgeAt, clicks * 90, clicks * 90 + 55, true);
+    setCaption(TEXT.gateRefuse);
+    return;
+  }
+  S.gateClicks[kind] = clicks + 1;
+  spinBadge(g.badgeAt, clicks * 90, (clicks + 1) * 90, false);
+  if (S.gateClicks[kind] >= 4) {
+    S.busy = true;
+    setTimeout(function () {
+      S.busy = false;
+      transition(g.next, g.after);
+    }, 800);
+  } else {
+    setCaption(TEXT.gateTurn);
+  }
+}
+function finale() {
+  S.scene = "finale"; clearHot(); setCaption("");
+  show("finale.webp");
+  addHot([43,70,16,17], "the deviled egg, at last", function () {
+    document.getElementById("congrats-text").textContent = TEXT.congrats;
+    document.getElementById("congrats").style.display = "flex";
+  });
+}
+function restart() {
+  S = freshState();
+  document.getElementById("congrats").style.display = "none";
+  huntPanel(0);
+}
+document.getElementById("restart").addEventListener("click", restart);
+document.getElementById("replay").addEventListener("click", restart);
+document.getElementById("debugbtn").addEventListener("click", function () {
+  document.body.classList.toggle("debug");
+});
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "h" || ev.key === "H") document.body.classList.toggle("debug");
+});
+["p1.webp","p2.webp","p3.webp","p10-fade.webp","p11-fade.webp",
+ "p12-fade-decoy.webp","p12-fade-real-first.webp","p12-fade-real-after.webp",
+ "drop.webp","b1.webp"].forEach(function (f) { const i = new Image(); i.src = A + f; });
+restart();
+</script>
+</body>
+</html>
