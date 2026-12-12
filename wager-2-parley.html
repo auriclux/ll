@@ -25,13 +25,21 @@ button.secondary{background:none;color:#665f4d;border:1px solid #bdb096;font-siz
 .warn{background:#fdf0ec;border:1px solid #d8a08a;padding:12px 16px;border-radius:10px;margin-top:12px}
 small{color:#665f4d}
 .backlink{font:700 14px system-ui}
+.parleynav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.parleynav a{display:inline-block;padding:10px 16px;border:1px solid #315c3a;border-radius:999px;color:#315c3a;text-decoration:none;font:700 14px system-ui;background:#fff}
+.parleynav a:hover{background:#315c3a;color:#fff}
+.keybox{margin:18px 0}
+.keybox input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bdb096;border-radius:9px;font:15px Georgia,serif;background:white}
 </style>
 </head><body><main>
 <!-- The Parley: a separate conversation page beside a leaf.
      Instance config lives in the script tag at the foot of this page.
      To add an instance to another leaf, copy this page, change the
      config, and link leaf and Parley to each other both ways. -->
-<p class="backlink"><a href="wager-2.html" id="leafLink">Back to the leaf: Wager 2</a></p>
+<nav class="parleynav" aria-label="Parley navigation">
+<a href="wager-2.html">Return to the Wager 2 leaf</a>
+<a href="./#ante-up-frontispiece">Return to Ante Up!</a>
+</nav>
 <h1>The Parley: Terms</h1>
 <p class="sub">The exchange beside Wager 2. Scot writes from the left, John from the right. Nothing here is a term until both men say it is.</p>
 
@@ -63,7 +71,20 @@ small{color:#665f4d}
   <p><small id="submitNote"></small></p>
 </div>
 </section>
+<section class="keybox" id="keyBox">
 <p id="invitationNote"><small>Entries here are by invitation. The exchange above is the public record.</small></p>
+<button class="secondary" id="haveKeyBtn" type="button">Have a key?</button>
+<div id="keyForm" hidden>
+<label for="keyInput">Your key</label>
+<input id="keyInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste the key Scot sent you">
+<button id="keyBtn" type="button">Open the entry box</button>
+<p><small id="keyNote"></small></p>
+</div>
+</section>
+<nav class="parleynav" aria-label="Parley navigation">
+<a href="wager-2.html">Return to the Wager 2 leaf</a>
+<a href="./#ante-up-frontispiece">Return to Ante Up!</a>
+</nav>
 
 <script>
 /* Instance config. One block per leaf. The endpoint is the
@@ -123,12 +144,41 @@ window.PARLEY_THREAD = [
     thread.appendChild(b);
   });
 
-  /* Reveal the entry box only for a token visit. */
+  /* Reveal the entry box for a key visit: ?t=TOKEN in the link,
+     a key pasted into the page, or one kept for this browser
+     session. The key is never trusted here; the Worker doorman
+     checks it against its hash on submit. Hiding is courtesy,
+     the Worker is the gate. */
   var token = new URLSearchParams(location.search).get("t");
-  if (!token) return;
-  $("entryBox").hidden = false;
-  $("invitationNote").hidden = true;
-  $("date").value = new Date().toISOString().slice(0, 10);
+  try {
+    if (!token) token = sessionStorage.getItem("parley-key-" + cfg.instance);
+    if (token) sessionStorage.setItem("parley-key-" + cfg.instance, token);
+  } catch (e) { /* session storage unavailable; link key still works */ }
+
+  function revealEntryBox() {
+    $("entryBox").hidden = false;
+    $("keyBox").hidden = true;
+    if (!$("date").value) $("date").value = new Date().toISOString().slice(0, 10);
+  }
+  $("haveKeyBtn").onclick = function () {
+    $("keyForm").hidden = false;
+    $("haveKeyBtn").hidden = true;
+    $("keyInput").focus();
+  };
+  $("keyBtn").onclick = function () {
+    var entered = $("keyInput").value.trim();
+    if (entered.length < 16 || /\s/.test(entered)) {
+      $("keyNote").textContent = "That does not look like a key. Paste the whole key, with no spaces.";
+      return;
+    }
+    token = entered;
+    try { sessionStorage.setItem("parley-key-" + cfg.instance, token); } catch (e) {}
+    revealEntryBox();
+  };
+  $("keyInput").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") $("keyBtn").click();
+  });
+  if (token) revealEntryBox();
 
   var chosenFile = null;
   $("attachBtn").onclick = function () { $("attachWarn").hidden = false; };
@@ -170,9 +220,14 @@ window.PARLEY_THREAD = [
     fetch(cfg.endpoint + "/submit", { method: "POST", body: form })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        $("submitNote").textContent = res.ok
-          ? "Received. It waits for Scot's approval and is not public yet."
-          : "Not received: " + (res.error || "unknown error") + ". Your words are still in the box above.";
+        if (res.ok) {
+          $("submitNote").textContent = "Received. It waits for Scot's approval and is not public yet.";
+        } else if (/token|key|unauthor/i.test(res.error || "")) {
+          $("submitNote").textContent = "That key was not accepted, so nothing was sent. Check the key and try again; your words are still in the box above.";
+          try { sessionStorage.removeItem("parley-key-" + cfg.instance); } catch (e) {}
+        } else {
+          $("submitNote").textContent = "Not received: " + (res.error || "unknown error") + ". Your words are still in the box above.";
+        }
       })
       .catch(function () {
         $("submitNote").textContent = "Not received: the doorman did not answer. Your words are still in the box above.";
