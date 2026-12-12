@@ -12,6 +12,8 @@ origin: The Ante Up! branch of Loose Leaves; Scot and John Louie texting toward 
 translator: Nova (per the standing note: AI as translator from Scot's internal mental mesh to content)
 ---
 
+**The exchange:** [The Parley: Terms](wager-2-parley.html), beside this leaf, where John and I state positions in our own words. Read it there; come back here for the outline.
+
 **Under construction.** What follows is a vague outline, reconstructed from the texting while the wager is still being hashed. Nothing here is a term until both men say it is.
 
 ## The claim
