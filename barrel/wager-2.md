@@ -42,4 +42,8 @@ Reserved. No stake has been named, no date agreed, no metric settled. When the t
 
 ## John's side
 
-Reserved for John's own words, as the first wager's page reserves his.
+The exchange itself lives beside this leaf, in
+[The Parley: Terms](wager-2-parley.html), where John
+and I state positions in our own words. What stands there is
+approved by me before it appears; nothing there is a term until
+both of us say it is.
