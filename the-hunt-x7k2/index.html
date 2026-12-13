@@ -29,7 +29,7 @@
                 text-decoration:underline; padding:2px 6px; }
   #congrats { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
               background:rgba(247,241,227,.82); text-align:center; padding:20px; z-index:4; }
-  #congrats .card { max-width:560px; font-size:1.3rem; line-height:1.5; }
+  #congrats .card { max-width:640px; font-family:'Caveat',cursive; font-size:2.2rem; line-height:1.35; }
   #congrats button { font:inherit; font-size:1.05rem; margin-top:1em; padding:.45em 1.2em;
                      background:#b06a00; color:#fff8ec; border:0; border-radius:6px; cursor:pointer; }
 </style>
@@ -145,7 +145,7 @@ const TEXT = {
   gateTurn: "It turns. It holds.",
   dumbwaiter: "You wait. The dumbwaiter does not come. It never does.",
   bookcaseBack: "The bookcase swings clockwise, and you are back where you started.",
-  congrats: "You outwitted the Burrows and found the thirteenth egg! Congratulations, and Happy Easter."
+  congrats: "You outwitted the Burrows!<br>You have eaten the Devil Egg!<br>Congratulations! Happy Easter!"
 };
 
 let S;
@@ -339,7 +339,7 @@ function finale() {
   S.scene = "finale"; clearHot(); setCaption("");
   show("finale.webp");
   addHot([43,70,16,17], "the deviled egg, at last", function () {
-    document.getElementById("congrats-text").textContent = TEXT.congrats;
+    document.getElementById("congrats-text").innerHTML = TEXT.congrats;
     document.getElementById("congrats").style.display = "flex";
   });
 }
