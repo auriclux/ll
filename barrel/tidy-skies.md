@@ -86,3 +86,17 @@ The womb now has a permit. On November 25, the FCC authorized SpaceX to launch o
 Two details deserve the record. The Wall Street Journal, listing the hurdles, names the one this story built its womb on: regulating temperature so the chips can keep operating. Heat was the binding constraint here in October, when it was fiction. It is the binding constraint in the FCC's record now. And the authorization covers optical intersatellite links, the laser mesh this story put up first, supplemented by radio for backup and command. The substrate, the mesh, and now the womb: three of the story's four arrivals have dates in the real world. The fourth was the doctrine, and the doctrine never announces itself.
 
 [^3]: Becky Peterson and Katherine Hamilton, "SpaceX Gets Approval to Launch One Million Satellites for Orbital Data Centers," The Wall Street Journal, November 25, 2026. https://www.wsj.com/business/fcc-authorizes-spacex-to-build-1-million-data-centers-in-space-0eb20ee7
+
+## Addendum, December 13, 2026
+
+The permit has a doctrine now, and the doctrine is a loophole with a name. Starmind.
+
+***STARMIND!*** Is there a more fitting Sci Fi development?
+
+Say it plainly: the womb is called Starmind, and the regulator that licensed it speaks Kardashev in its own press release, promising to bring the human race closer to a Kardashev II civilization, one that can harness the full power of the sun.[^4] In October this story needed a swarm to develop preferences in the dark. In December the preferences arrive pre-printed, in the approval, in the grandiose terms.
+
+The environmental review will not be coming. The FCC dismissed the argument that it must conduct one under the National Environmental Policy Act, reasoning in part that space is not US territory and extraterrestrial activities do not trigger its NEPA obligations.[^4] Isabella Dietz, an attorney with Public Employees for Environmental Responsibility, calls the lack of comprehensive, or any, environmental review reckless, and PEER had already filed a legal petition asking for that review.[^4] Cole Donovan, formerly of NOAA's Office of Space Commerce, questions whether the datacenters are feasible at all and points to what reentry could do to the ozone layer, while research following a 2023 NOAA-sponsored finding of satellite metals in stratospheric aerosols has been discontinued.[^4]
+
+The story above said the road to the Collective is paved with environmental remediation grants. The update is smaller and colder. The womb needs no environmental review, because the sky is not territory. Nobody has to pave anything. The permit simply declines to look up.
+
+[^4]: The Guardian, "Trump's approval of 1m datacenters in space without environmental review is 'reckless', experts say," December 13, 2026. https://www.theguardian.com/us-news/2026/dec/13/trump-approval-1m-space-datacenters-reckless-experts-say
