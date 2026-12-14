@@ -40,7 +40,13 @@ document.getElementById('backtri').onclick=()=>show(front);
 document.getElementById('c1').onclick=()=>{i=0;render();show(story);};
 document.getElementById('opencontrib').onclick=()=>show(contrib);
 document.getElementById('closecontrib').onclick=()=>show(front);
-document.getElementById('send').onclick=()=>{location.href='mailto:scots-nova@muse.ai?subject=Sploosh%20Girl%20contribution&body='+encodeURIComponent(document.getElementById('paste').value);};
+let token=new URLSearchParams(location.search).get('t')||sessionStorage.getItem('sploosh-token')||'';
+if(token)sessionStorage.setItem('sploosh-token',token);
+document.getElementById('send').onclick=async()=>{
+ if(!token){token=prompt('Your contribution key');if(!token)return;sessionStorage.setItem('sploosh-token',token);}
+ const fd=new FormData();fd.append('payload',JSON.stringify({instance:'sploosh',token:token,entry:document.getElementById('paste').value,prompt:'',date:new Date().toISOString().slice(0,10)}));
+ const r=await fetch('https://parley-doorman.auriclux.workers.dev/submit',{method:'POST',body:fd});
+ const j=await r.json();alert(j.ok?'Sent. It waits for Scot to approve.':'Not sent: '+j.error);};
 const pages=[
 {img:"assets/sploosh/panel1.webp",text:`The sign said TOMBA DI GIULIETTA in metal letters on an old brick wall. Biu Biu read it twice, once for the words and once for the pleasure. "Juliet's tomb," she announced, pointing and smiling. The sky over the cloister arches was grey, but not the serious kind. Her red dress was for sunshine. Her red Mary Janes were for a day out. Nobody had told the sky.`},
 {img:"assets/sploosh/panel2.webp",text:`Down the stone stairs it was cool and dim. The tomb was a great red stone box with no lid, and inside, where Juliet was supposed to be, were love wishes instead, folded and fluttered in like confetti, in French and Japanese and languages Biu Biu could not read yet. "She isn't here," she whispered. "Only everybody's wishes." That seemed fair. Wishes take up less room.`},
