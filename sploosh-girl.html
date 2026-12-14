@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sploosh Girl</title><link href="https://fonts.googleapis.com/css2?family=Kalam&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f3ead9;font-family:Kalam,cursive;color:#3b2f23}main{max-width:980px;margin:auto;padding:18px}
+h1{text-align:center;font-weight:normal}.stage{position:relative}.bg{width:100%;display:block;border-radius:10px;box-shadow:0 8px 30px rgba(80,60,30,.25)}
+#galoshes{position:absolute;left:29%;top:42%;width:42%;height:38%;cursor:pointer}
+#level2,#story,#contrib{display:none;position:relative;background:#fffdf6;border-radius:10px;box-shadow:0 8px 30px rgba(80,60,30,.25);padding:18px}
+#level2{height:720px}.circle{position:absolute;width:170px;height:170px;border-radius:50%;border:5px solid #fff;box-shadow:0 5px 18px rgba(0,0,0,.3);overflow:hidden;cursor:pointer;background:#dcebf2;transform:translate(-50%,-50%)}
+.circle img{width:100%;height:100%;object-fit:cover}.circle span{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;text-shadow:0 1px 5px #000;font-size:1.25rem}
+.dim span{color:#3b2f23;text-shadow:none;top:45%;bottom:auto}
+#c1{left:50%;top:20%}#c2{left:79%;top:43%}#c3{left:68%;top:76%}#c4{left:32%;top:76%}#c5{left:21%;top:43%}
+#backtri,#backtri2{position:absolute;left:0;bottom:0;width:0;height:0;border-bottom:44px solid #222;border-right:44px solid transparent;cursor:pointer;z-index:5}
+#book{position:relative;perspective:1600px}.page{background:#fffdf6;border-radius:4px 12px 12px 4px;padding:18px;transform-origin:left center}
+.page img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.page p{font-size:1.45rem;line-height:1.65;margin:16px 6px 6px}
+.turning{animation:turn .8s ease-in forwards}@keyframes turn{to{transform:rotateY(-92deg);opacity:.15}}
+.dot{position:absolute;right:18px;bottom:18px;width:26px;height:26px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+#greendot{background:#2e8b3a}#reddot{background:#c0271d;display:none}
+textarea{width:100%;min-height:180px;font:inherit;padding:12px;box-sizing:border-box}
+button{font:inherit;padding:.5em 1.4em;border-radius:999px;border:1px solid #b06a00;background:#fff8ea;cursor:pointer}
+nav{text-align:center;margin-top:14px}</style></head><body><main>
+<h1>Sploosh Girl</h1>
+<div class="stage" id="front"><img class="bg" src="assets/sploosh/front.webp"><div id="galoshes"></div></div>
+<div id="level2"><img src="assets/sploosh/arrow.png" style="position:absolute;left:39%;top:34%;width:24%;mix-blend-mode:multiply">
+<div class="circle" id="c1"><img src="assets/sploosh/maryjanes.webp"><span>Start Here</span></div>
+<div class="circle dim" id="c2"><span>Brolly</span></div><div class="circle dim" id="c3"><span>Wellingtons</span></div>
+<div class="circle dim" id="c4"><span>Slicker</span></div><div class="circle dim" id="c5"><span>Hat</span></div>
+<div id="backtri"></div></div>
+<div id="story"><div id="book"><div class="page" id="page"></div><div class="dot" id="greendot"></div><div class="dot" id="reddot"></div><div id="backtri2"></div></div>
+<nav><span id="count"></span></nav></div>
+<div id="contrib"><h2>Send a Sploosh</h2>
+<p>Who is she talking to?<br>What is she doing?<br>Where in the world?<br>When, what season, what weather?<br>Why is she doing this here, now?</p>
+<textarea id="paste" placeholder="Paste your story idea here"></textarea>
+<nav><button id="send">Send by email</button> <button id="closecontrib">Back</button></nav></div>
+<nav><button id="opencontrib">Contribute a story</button></nav>
+<script>
+const front=document.getElementById('front'),l2=document.getElementById('level2'),story=document.getElementById('story'),contrib=document.getElementById('contrib');
+function show(el){[front,l2,story,contrib].forEach(e=>e.style.display='none');el.style.display='block';}
+document.getElementById('galoshes').onclick=()=>show(l2);
+document.getElementById('backtri').onclick=()=>show(front);
+document.getElementById('c1').onclick=()=>{i=0;render();show(story);};
+document.getElementById('opencontrib').onclick=()=>show(contrib);
+document.getElementById('closecontrib').onclick=()=>show(front);
+document.getElementById('send').onclick=()=>{location.href='mailto:scots-nova@muse.ai?subject=Sploosh%20Girl%20contribution&body='+encodeURIComponent(document.getElementById('paste').value);};
+const pages=[
+{img:"assets/sploosh/panel1.webp",text:`The sign said TOMBA DI GIULIETTA in metal letters on an old brick wall. Biu Biu read it twice, once for the words and once for the pleasure. "Juliet's tomb," she announced, pointing and smiling. The sky over the cloister arches was grey, but not the serious kind. Her red dress was for sunshine. Her red Mary Janes were for a day out. Nobody had told the sky.`},
+{img:"assets/sploosh/panel2.webp",text:`Down the stone stairs it was cool and dim. The tomb was a great red stone box with no lid, and inside, where Juliet was supposed to be, were love wishes instead, folded and fluttered in like confetti, in French and Japanese and languages Biu Biu could not read yet. "She isn't here," she whispered. "Only everybody's wishes." That seemed fair. Wishes take up less room.`},
+{img:"assets/sploosh/panel3.webp",text:`Outside, the rain had begun properly, if quietly. Drops struck the old wall and darkened it spot by spot. Drops struck the cobblestones and made small bright crowns. Biu Biu walked close to the wall, watching each crown rise and fall. Her Mary Janes shone. The puddles were only thinking about being puddles.`},
+{img:"assets/sploosh/panel4.webp",text:`Then the rain stopped being quiet. Ahead, through the silver curtain of it, a cafe window glowed. "Quickly, Biu Biu," said Mummy. But there, in the middle of the path, was the first real puddle, wide and shallow and waiting. Biu Biu jumped with both feet. SPLOOSH! The crown of water rose around her shoes like a tiny fountain celebrating. Her socks were not white anymore. She did not care at all.`},
+{img:"assets/sploosh/panel5.webp",text:`Inside the cafe it was warm and smelled of chocolate. Outside the window the sky had gone black and the rain came down in earnest, drumming the awning, flooding the street with shining puddles, each one waiting. Biu Biu pressed her nose to the glass. "Tomorrow," she heard Mummy say, "You shall need proper shoes."`}];
+let i=0;const page=document.getElementById('page');
+function render(){const p=pages[i];page.innerHTML=`<img src="${p.img}"><p>${p.text}</p>`;
+document.getElementById('count').textContent=(i+1)+" of "+pages.length;
+document.getElementById('reddot').style.display=i===pages.length-1?'block':'none';
+document.getElementById('greendot').style.display=i===pages.length-1?'none':'block';}
+function go(d){const n=i+d;if(n<0){show(l2);return;}if(n>=pages.length)return;
+if(d>0){page.classList.add('turning');setTimeout(()=>{i=n;page.classList.remove('turning');render();},800);}else{i=n;render();}}
+document.getElementById('greendot').onclick=()=>go(1);
+document.getElementById('backtri2').onclick=()=>go(-1);
+document.getElementById('reddot').onclick=()=>show(l2);
+</script></main></body></html>
