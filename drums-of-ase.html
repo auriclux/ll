@@ -3,14 +3,14 @@
 <style>body{margin:0;background:#17110c;color:#f3ead9;font-family:Georgia,serif}main{max-width:1100px;margin:auto;padding:18px}
 h1{text-align:center;font-weight:normal;letter-spacing:.04em}
 #front{cursor:pointer}#front img{width:100%;display:block;border-radius:10px;box-shadow:0 10px 36px rgba(0,0,0,.6)}
-#level2{display:none;background:#fffdf6;color:#2b2118;border-radius:10px;padding:22px;box-shadow:0 10px 36px rgba(0,0,0,.6)}
+#level2{display:none;position:relative;background:#fffdf6;color:#2b2118;border-radius:10px;padding:22px;box-shadow:0 10px 36px rgba(0,0,0,.6)}
 .staff{position:relative;margin:34px 10px 54px}
 .line{border-top:2px solid #4a3826;height:26px}
 .notes{position:absolute;inset:-18px 0 0 70px;display:flex;justify-content:space-between}
 .note{width:34px;height:24px;border-radius:50%;background:#2b2118;transform:rotate(-18deg);cursor:pointer;position:relative;opacity:.28}
 .note:hover{opacity:.75}.note span{position:absolute;top:28px;left:50%;transform:translateX(-50%) rotate(18deg);font-size:.8rem;color:#6b5636}
 .clef{position:absolute;left:8px;top:-26px;font-size:5.2rem;color:#4a3826}
-#layout{display:block;position:relative}#notesbox{display:none}#hotspot{position:absolute;right:0;bottom:0;width:120px;height:120px;cursor:pointer}
+#layout{display:block;position:relative}#notesbox{display:none}#hotspot{position:absolute;right:0;bottom:0;z-index:5;width:120px;height:120px;cursor:pointer}
 #notesbox{background:#f3ead9;border:1px solid #c9b896;border-radius:8px;padding:16px}
 #notesbox h3{margin-top:0}#notesbox img{width:100%;border-radius:6px;margin:8px 0}
 #msg{font-family:Kalam,cursive;font-size:1.25rem;text-align:center}
