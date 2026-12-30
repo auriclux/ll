@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Turn</title>
+<style>
+  body { margin: 0; background: #101210; }
+  .frontispiece {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #f7f4ec;
+  }
+  .frontispiece .plate {
+    position: relative;
+    flex: 0 0 66%;
+    line-height: 0;
+  }
+  .frontispiece .plate img { width: 100%; height: auto; display: block; }
+  .frontispiece .fan {
+    position: absolute;
+    width: 44%;
+    height: 9%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .frontispiece .fan:hover, .frontispiece .fan.lit {
+    background: radial-gradient(ellipse at center, rgba(255,240,200,.28), rgba(255,240,200,0) 70%);
+    box-shadow: 0 0 24px rgba(255,226,160,.45);
+  }
+  .frontispiece .titles {
+    position: relative;
+    flex: 1;
+  }
+  .frontispiece .titles a {
+    position: absolute;
+    left: 8%;
+    right: 4%;
+    transform: translateY(-50%);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: clamp(18px, 3.4vw, 38px);
+    line-height: 1.15;
+    color: #14161a;
+    text-decoration: none;
+  }
+  .frontispiece .titles a:hover, .frontispiece .titles a.lit {
+    color: #7a4a12;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="frontispiece" id="frontispiece">
+  <div class="plate">
+    <img src="assets/the-turn-frontispiece.jpg" alt="Seven striped fan fungi growing up the bole of a tree, connected by pale mycelium threads">
+  </div>
+  <div class="titles"></div>
+</div>
+
+<script>
+/* ============================================================
+   EDIT HERE. One entry per fan, bottom fan first.
+   title : text shown beside the fan
+   href  : where the fan and its title link to
+   x, y  : fan center, percent of image width / height
+   ============================================================ */
+const LEAVES = [
+  { title: "Germination", href: "germination.html", x: 27.5, y: 76.1 },  /* pale silver fan */
+  { title: "Title 2",      href: "#", x: 62.5, y: 68.9 },  /* amber fan       */
+  { title: "Title 3",      href: "#", x: 33.8, y: 53.6 },  /* burgundy fan    */
+  { title: "Title 4",      href: "#", x: 65.0, y: 46.0 },  /* green fan       */
+  { title: "Title 5",      href: "#", x: 41.7, y: 33.4 },  /* rust fan        */
+  { title: "Title 6",      href: "#", x: 74.6, y: 27.0 },  /* violet fan      */
+  { title: "Title 7",      href: "#", x: 53.8, y: 15.3 }   /* blue-grey fan   */
+];
+
+const plate  = document.querySelector('#frontispiece .plate');
+const titles = document.querySelector('#frontispiece .titles');
+
+LEAVES.forEach(function (leaf) {
+  const fan = document.createElement('a');
+  fan.className = 'fan';
+  fan.href = leaf.href;
+  fan.title = leaf.title;
+  fan.setAttribute('aria-label', leaf.title);
+  fan.style.left = leaf.x + '%';
+  fan.style.top  = leaf.y + '%';
+  plate.appendChild(fan);
+
+  const label = document.createElement('a');
+  label.href = leaf.href;
+  label.textContent = leaf.title;
+  label.style.top = leaf.y + '%';
+  titles.appendChild(label);
+
+  [fan, label].forEach(function (el) {
+    el.addEventListener('mouseenter', function () {
+      fan.classList.add('lit'); label.classList.add('lit');
+    });
+    el.addEventListener('mouseleave', function () {
+      fan.classList.remove('lit'); label.classList.remove('lit');
+    });
+  });
+});
+</script>
+</body>
+</html>
