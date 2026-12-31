@@ -28,15 +28,15 @@ for(let [name,col,coords] of cultures){let grey=col=='grey';
 for(let [name,lon,lat,col,culture,story] of avatars){let x=X(lon),y=Y(lat);
  let status=name.endsWith('*')?'queued':(name.endsWith('?')?'proposed':'current');let c=el('circle',{class:'pin '+status,cx:x,cy:y,r:10,fill:col,stroke:'#fff','stroke-width':2.5,style:'cursor:pointer'});
  let t=el('text',{class:'pin '+status,x:x,y:y-16,'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:'#fff',stroke:'#101418','stroke-width':4,'paint-order':'stroke',style:'cursor:pointer'});t.textContent=name;
- let show=()=>{if(name=='Baron'){vb=[330,190,360,180];apply()}let card=document.getElementById('card');card.style.display='block';
-  card.innerHTML='<h2>'+name+'</h2><div style="color:#c9a86a">'+culture+'</div><p>'+story+'</p>'+(name=='Baron'?'<p>The map has come in to the South. <button onclick="vb=[395,252,150,75];apply()">Closer: the Delta, dot on New Orleans</button></p><p><a href="baron.html" style="color:#e8cf9a;font-size:19px">Read Baron\'s leaf, as told by Mambo Céleste →</a></p>':'<p style="color:#9ab">Narrative leaf in preparation.</p>');
+ let show=()=>{if(name=='Baron'){location.href='krewe-south.html';return}let card=document.getElementById('card');card.style.display='block';
+  card.innerHTML='<h2>'+name+'</h2><div style="color:#c9a86a">'+culture+'</div><p>'+story+'</p>'+(name=='Baron'?'<p><a href="baron.html" style="color:#e8cf9a;font-size:19px">Read Baron\'s leaf, as told by Mambo Céleste →</a></p>':'<p style="color:#9ab">Narrative leaf in preparation.</p>');
   card.scrollIntoView({behavior:'smooth'})};
  c.onclick=show;t.onclick=show;}
 const proposed=[["Frontera man?",-102,28,"#e67e22","Frontera","Proposed. Borderlands mechanic-poet."],["Inuit man?",-95,66,"#85c1e9","Inuit Nunangat","Proposed. Hunter-guide, polar panel rhyme."],["Creole man?",-91,30,"#6c3483","Louisiana Creole","Proposed. Boatbuilder or second-line musician."],["Japanese man?",138,37,"#d5d8dc","Japan","Proposed. Kyoto machinist or aging Wangan tuner."]];
 for(let [name,lon,lat,col,culture,story] of proposed){let x=X(lon),y=Y(lat);
  let c=el('circle',{class:'pin proposed',cx:x,cy:y,r:10,fill:'none',stroke:'#ff5252','stroke-width':3,style:'cursor:pointer'});
  let t=el('text',{class:'pin proposed',x:x,y:y-16,'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:'#ff8a80',stroke:'#101418','stroke-width':4,'paint-order':'stroke',style:'cursor:pointer'});t.textContent=name;
- let show=()=>{if(name=='Baron'){vb=[330,190,360,180];apply()}let card=document.getElementById('card');card.style.display='block';card.innerHTML='<h2>'+name+'</h2><div style="color:#c9a86a">'+culture+'</div><p>'+story+'</p>';card.scrollIntoView({behavior:'smooth'})};
+ let show=()=>{if(name=='Baron'){location.href='krewe-south.html';return}let card=document.getElementById('card');card.style.display='block';card.innerHTML='<h2>'+name+'</h2><div style="color:#c9a86a">'+culture+'</div><p>'+story+'</p>';card.scrollIntoView({behavior:'smooth'})};
  c.onclick=show;t.onclick=show;}
 function filterPins(kind){document.querySelectorAll('.pin').forEach(e=>{e.style.display=(kind=='all'||e.classList.contains(kind))?'':'none'})}
 let vb=[0,0,1800,900];function apply(){svg.setAttribute('viewBox',vb.join(' '))}
